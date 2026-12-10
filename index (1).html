@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taysir Bsissa — Portfolio E-Business & Digital Marketing</title>
+<meta name="description" content="Portfolio de Taysir Bsissa, étudiante en Licence E-Business, orientée Digital Marketing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ===== VARIABLES ===== */
+:root{
+  --white:#fff; --beige:#F1E9DF; --ink:#1A1717; --muted:#6B625C;
+  --wine:#6E1F34;          /* bordeaux */
+  --rose:#E9CDCB;          /* rose poudré */
+  --serif:'Fraunces',Georgia,serif; --sans:'Manrope',system-ui,sans-serif;
+  --nav-h:68px;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--nav-h)}
+body{font:400 1.0625rem/1.7 var(--sans);color:var(--ink);background:var(--white)}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--wine);outline-offset:3px}
+
+/* ===== MENU ===== */
+.nav{position:fixed;inset:0 0 auto;height:var(--nav-h);z-index:50;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid #0001}
+.logo{font:600 1.3rem var(--serif);text-decoration:none}
+.nav nav{display:flex;gap:1.6rem;align-items:center}
+.nav nav a{text-decoration:none;font-size:.95rem;font-weight:500;color:var(--muted);transition:color .2s}
+.nav nav a:hover,.nav nav a.on{color:var(--wine)}
+.nav-cta{background:var(--ink);color:#fff!important;padding:.45rem 1.1rem;border-radius:99px}
+.nav-cta:hover{background:var(--wine)}
+.burger{display:none;background:none;border:0;width:40px;height:40px;cursor:pointer}
+.burger span{display:block;height:2px;background:var(--ink);margin:7px 8px;transition:.25s}
+
+/* ===== SECTIONS ===== */
+.sec{padding:7rem 5vw 6rem;max-width:none}
+.sec>*{max-width:1100px;margin-inline:auto}
+.alt{background:var(--beige)} .dark{background:var(--ink);color:#fff}
+h2{font:600 clamp(2rem,4vw,3rem)/1.1 var(--serif);margin-bottom:2.5rem}
+h3{font:600 1.25rem/1.3 var(--serif);margin-bottom:.6rem}
+.intro{color:var(--muted);margin-bottom:1.5rem}.dark .intro{color:#d8cfc8}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem}
+.two p{margin-bottom:1rem} .two h3:not(:first-child){margin-top:1.8rem}
+
+/* ===== ACCUEIL ===== */
+.hero{min-height:100vh;padding:calc(var(--nav-h) + 3rem) 5vw 4rem;display:grid;grid-template-columns:1.2fr .8fr;gap:4rem;align-items:center;max-width:1300px;margin:auto}
+.kicker{color:var(--wine);font-weight:700;font-size:.95rem;margin-bottom:1.2rem}
+.hero h1{font:600 clamp(2.3rem,5.2vw,4.4rem)/1.08 var(--serif);letter-spacing:-.02em}
+.hero h1 em{color:var(--wine)}
+.lead{max-width:34rem;margin:1.6rem 0 2rem;color:var(--muted);font-size:1.15rem}
+.actions{display:flex;flex-wrap:wrap;gap:.9rem;margin-bottom:2rem}
+.btn{display:inline-block;background:var(--wine);color:#fff;padding:.85rem 1.7rem;border-radius:99px;font-weight:700;text-decoration:none;border:2px solid var(--wine);cursor:pointer;font-family:inherit;font-size:1rem;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px);background:var(--ink);border-color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+/* Photo en arche : le seul grand geste graphique du site */
+.hero-photo{justify-self:center;position:relative}
+.arch{width:min(360px,80vw);aspect-ratio:3/4;border-radius:999px 999px 24px 24px;background:var(--rose);overflow:hidden;position:relative;z-index:1}
+.arch::after{content:"Votre photo\A assets/photo.jpg";white-space:pre;position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--wine);font:italic 500 1.1rem var(--serif);z-index:-1}
+.arch img{width:100%;height:100%;object-fit:cover}
+.hero-photo::before{content:"";position:absolute;inset:18px -18px -18px 18px;border:2px solid var(--wine);border-radius:999px 999px 24px 24px}
+.hero-text>*,.hero-photo{animation:rise .8s both}
+.hero-text>*:nth-child(2){animation-delay:.1s}.hero-text>*:nth-child(3){animation-delay:.2s}.hero-text>*:nth-child(4){animation-delay:.3s}.hero-photo{animation-delay:.25s}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+
+/* ===== COMPÉTENCES ===== */
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.4rem}
+.box{background:var(--beige);border-radius:20px;padding:1.8rem}
+.chips{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+.chips li{background:var(--white);border:1px solid #0002;border-radius:99px;padding:.3rem .9rem;font-size:.92rem}
+.alt .chips li{background:var(--rose);border-color:transparent}
+.lang{list-style:none;padding:0}
+.lang li{display:flex;justify-content:space-between;padding:.55rem 0;border-bottom:1px solid #0002}
+.lang b{color:var(--wine);font-weight:700}
+
+/* ===== CV / LETTRE ===== */
+.pdf{width:100%;height:80vh;min-height:480px;border:1px solid #0002;border-radius:16px;background:#fff}
+.letter{background:#fff;border:1px solid #0001;border-radius:4px;padding:clamp(1.5rem,5vw,4rem);max-width:760px!important;font-family:var(--serif);font-size:1.12rem;box-shadow:0 18px 40px -24px #0005;margin-bottom:2rem}
+.letter p{margin-bottom:1.1rem}.letter .sign{font-style:italic;margin-top:2rem}
+
+/* ===== PROJETS ===== */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.8rem}
+.card{background:#fff;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-6px);box-shadow:0 24px 40px -24px #0006}
+.thumb{aspect-ratio:16/10;background:var(--rose);position:relative}
+.thumb::after{content:"Image du projet";position:absolute;inset:0;display:grid;place-items:center;color:var(--wine);font:italic 500 1rem var(--serif)}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.body{padding:1.6rem;display:flex;flex-direction:column;flex:1}
+.tag{font-size:.82rem;color:var(--wine);font-weight:700;margin-bottom:.5rem}
+.body p{color:var(--muted);font-size:.98rem;flex:1}
+.more{margin-top:1.1rem;font-weight:700;color:var(--wine);text-decoration:none;border-bottom:2px solid var(--rose);align-self:flex-start}
+.more:hover{border-color:var(--wine)}
+
+/* ===== CERTIFICATIONS ===== */
+.certs{display:grid;gap:1rem}
+.cert{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;border:1px solid #0002;border-left:5px solid var(--wine);border-radius:14px;padding:1.2rem 1.5rem}
+.cert h3{margin:0}.cert p{color:var(--muted);font-size:.95rem}
+.cert a{font-weight:700;color:var(--wine)}
+
+/* ===== CONTACT ===== */
+.mail{font:600 clamp(1.2rem,3vw,1.7rem) var(--serif);color:var(--rose);text-decoration:none;border-bottom:2px solid var(--wine)}
+.social{list-style:none;padding:0;display:flex;gap:1.2rem;margin-top:1.5rem}
+.social a{text-decoration:none;color:#fff;border-bottom:1px solid #fff8}.social a:hover{color:var(--rose)}
+form{display:grid;gap:1rem}
+label{display:grid;gap:.35rem;font-weight:500;font-size:.95rem}
+input,textarea{font:inherit;padding:.8rem 1rem;border-radius:12px;border:1px solid #fff4;background:#ffffff12;color:#fff}
+input:focus,textarea:focus{outline:2px solid var(--rose);background:#ffffff1c}
+.status{min-height:1.5rem;color:var(--rose)}
+.foot{text-align:center;padding:1.6rem;font-size:.9rem;color:var(--muted);background:var(--beige)}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+  .hero,.two{grid-template-columns:1fr;gap:2.5rem}
+  .hero{text-align:left}.hero-photo{order:-1}
+  .burger{display:block}
+  .nav nav{position:fixed;top:var(--nav-h);left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#fff;padding:.5rem 5vw 1.2rem;border-bottom:1px solid #0002;transform:translateY(-130%);transition:transform .3s;z-index:-1}
+  .nav nav.open{transform:none}
+  .nav nav a{padding:.8rem 0;border-bottom:1px solid #0001}
+  .nav-cta{text-align:center;margin-top:.8rem;border:0!important}
+  .burger[aria-expanded=true] span:first-child{transform:translateY(4.5px) rotate(45deg)}
+  .burger[aria-expanded=true] span:last-child{transform:translateY(-4.5px) rotate(-45deg)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== EXPÉRIENCES (section À propos) ===== */
+.exp-title{margin-top:3.5rem}
+.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.4rem}
+.exp article{background:#fff;border-radius:18px;padding:1.5rem;border-left:5px solid var(--wine)}
+.exp span{font-size:.85rem;font-weight:700;color:var(--wine)}
+.exp h4{font:600 1.15rem var(--serif);margin:.3rem 0 .4rem}.exp p{color:var(--muted);font-size:.97rem;margin:0!important}
+.arch img{object-position:55% 20%} /* cadrage de la photo : ajustez les % si besoin */
+
+/* ===== Détails d'un projet (liste dans la carte) ===== */
+.facts{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.6rem;color:var(--muted);font-size:.95rem}
+.facts b{color:var(--ink)}
+
+
+/* ===== DÉMO CHATBOT (Modal) ===== */
+.btn-chat-demo{background:none;border:0;border-bottom:2px solid var(--rose);padding:0;font:inherit;font-weight:700;color:var(--wine);cursor:pointer}
+.btn-chat-demo:hover{border-color:var(--wine)}
+.chat-modal{display:none;position:fixed;inset:0;background:rgba(26,23,23,.55);backdrop-filter:blur(4px);z-index:100;place-items:center;padding:1rem}
+.chat-modal.open{display:grid}
+.chat-box{width:100%;max-width:420px;background:var(--white);border-radius:22px;overflow:hidden;box-shadow:0 24px 50px -15px #0008;display:flex;flex-direction:column}
+.chat-head{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.3rem;background:var(--wine);color:#fff;font-family:var(--serif)}
+.chat-close{background:none;border:0;color:#fff;font-size:1.5rem;line-height:1;cursor:pointer}
+.chat-msgs{padding:1.2rem;max-height:300px;overflow-y:auto;display:flex;flex-direction:column;gap:.65rem;background:var(--beige)}
+.chat-msg{padding:.65rem .95rem;border-radius:16px;max-width:84%;font-size:.94rem;line-height:1.45}
+.chat-msg.bot{background:var(--white);color:var(--ink);align-self:flex-start;border-bottom-left-radius:4px}
+.chat-msg.user{background:var(--wine);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.chat-form{display:flex;border-top:1px solid #0001;background:var(--white)}
+.chat-form input{flex:1;border:0;background:transparent;color:var(--ink);padding:.85rem 1rem;border-radius:0}
+.chat-form input:focus{outline:none;background:transparent}
+.chat-form button{border:0;background:var(--wine);color:#fff;padding:0 1.2rem;font-weight:700;cursor:pointer;font-family:inherit;transition:background .2s}
+.chat-form button:hover{background:var(--ink)}
+
+/* ===== MODAL DÉTAIL DES PROJETS ===== */
+.card-actions{display:flex;flex-wrap:wrap;gap:1.1rem;align-items:center;margin-top:1.1rem}
+.card-actions .more{margin-top:0}
+.btn-project-detail{background:none;border:0;border-bottom:2px solid var(--rose);padding:0;font:inherit;font-weight:700;color:var(--wine);cursor:pointer;align-self:flex-start}
+.btn-project-detail:hover{border-color:var(--wine)}
+.proj-modal{display:none;position:fixed;inset:0;background:rgba(26,23,23,.6);backdrop-filter:blur(5px);z-index:110;place-items:center;padding:1rem;overflow-y:auto}
+.proj-modal.open{display:grid}
+.proj-box{width:100%;max-width:660px;background:var(--white);border-radius:24px;overflow:hidden;box-shadow:0 28px 60px -15px #0009;display:flex;flex-direction:column;max-height:88vh}
+.proj-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;padding:1.4rem 1.6rem;background:var(--beige);border-bottom:1px solid #0001}
+.proj-modal-tag{display:inline-block;font-size:.8rem;font-weight:700;color:var(--wine);margin-bottom:.25rem}
+.proj-head h3{margin:0;font-size:1.5rem;color:var(--ink)}
+.proj-close{background:none;border:0;color:var(--ink);font-size:1.7rem;line-height:1;cursor:pointer;padding:0 .2rem}
+.proj-body{padding:1.6rem;overflow-y:auto;display:grid;gap:1rem;color:var(--ink);font-size:.98rem;line-height:1.65}
+.proj-body h4{font:600 1.08rem var(--serif);color:var(--wine);margin:.4rem 0 .2rem}
+.proj-body p{color:var(--muted);margin:0}
+.proj-body ul{padding-left:1.2rem;color:var(--muted);display:grid;gap:.45rem}
+.proj-body li b{color:var(--ink)}
+.proj-chips{display:flex;flex-wrap:wrap;gap:.45rem;list-style:none!important;padding:0!important;margin-top:.3rem}
+.proj-chips li{background:var(--rose);color:var(--ink);padding:.25rem .8rem;border-radius:99px;font-size:.85rem;font-weight:500}
+.proj-foot{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:flex-end;padding:1rem 1.6rem;background:var(--beige);border-top:1px solid #0001}
+.proj-foot .btn{padding:.6rem 1.3rem;font-size:.95rem}
+
+</style>
+</head>
+<body>
+
+<!-- ============ MENU FIXE ============ -->
+<header class="nav" id="nav">
+  <a class="logo" href="#accueil">Taysir Bsissa</a>
+  <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span></button>
+  <nav id="menu">
+    <a href="#apropos">À propos</a>
+    <a href="#competences">Compétences</a>
+    <a href="#cv">CV</a>
+    <a href="#lettre">Lettre</a>
+    <a href="#projets">Projets</a>
+    <a href="#contact" class="nav-cta">Contact</a>
+  </nav>
+</header>
+
+<main>
+<!-- ============ 1. ACCUEIL ============ -->
+<section class="hero" id="accueil">
+  <div class="hero-text">
+    <p class="kicker">Licence E-Business · 2ᵉ année</p>
+    <h1>Je suis Taysir Bsissa,<br>future professionnelle du <em>digital marketing</em>.</h1>
+    <p class="lead">Bachelière en informatique, étudiante en E-Business : je relie technologie et commerce digital.</p>
+    <div class="actions">
+      <a class="btn" href="assets/cv.pdf" download>Télécharger mon CV</a>
+      <a class="btn ghost" href="#projets">Voir mes projets</a>
+    </div>
+  </div>
+  <div class="hero-photo">
+    <div class="arch"><img src="assets/photo.jpg" alt="Portrait de Taysir Bsissa" onerror="this.remove()"></div>
+  </div>
+</section>
+
+<!-- ============ 2. À PROPOS ============ -->
+<section class="sec alt" id="apropos">
+  <h2>À propos</h2>
+  <div class="two">
+    <div>
+      <h3>Parcours universitaire</h3>
+      <p>Je suis étudiante en 2ᵉ année de Licence E-Business, à l'ESSECT (École Supérieure des Sciences Économiques et Commerciales de Tunis), après un baccalauréat en informatique obtenu en 2024. Ma formation associe E-Business et informatique de gestion.</p>
+      <p>Sérieuse, organisée et rigoureuse, j'aime analyser, structurer l'information et travailler en équipe.</p>
+    </div>
+    <div>
+      <h3>Objectif professionnel</h3>
+      <p>Évoluer dans le domaine du Digital Marketing et du E-Commerce à travers un stage au sein d'une entreprise innovante ou d'une agence digitale, afin de mettre en pratique mes compétences en stratégie numérique, analyse de données et gestion de projets web.</p>
+      <h3>Centres d'intérêt</h3>
+      <ul class="chips">
+        <li>Digital marketing</li><li>Informatique</li><li>Nouvelles technologies</li>
+        <li>Commerce digital</li><li>Innovation</li><li>Découverte de nouvelles cultures</li>
+      </ul>
+    </div>
+  </div>
+  <h3 class="exp-title">Expériences</h3>
+  <div class="exp">
+    <article><span>2025 · 9 mois</span><h4>Assistante responsable de stock</h4><p>Magasin de prêt-à-porter. Suivi des stocks, des entrées et sorties, et consultation des commandes du site web du magasin.</p></article>
+    <article><span>2021 – 2023</span><h4>Formatrice bénévole</h4><p>Association d'informatique. Initiation d'enfants de 8 à 12 ans aux bases de l'informatique.</p></article>
+  </div>
+</section>
+
+<!-- ============ 3. COMPÉTENCES ============ -->
+<section class="sec" id="competences">
+  <h2>Compétences</h2>
+  <div class="grid4">
+    <article class="box">
+      <h3>Informatique &amp; Data</h3>
+      <ul class="chips">
+        <li>Python</li><li>C / C++</li><li>HTML5 / CSS3</li><li>JavaScript</li><li>PHP</li><li>SQL &amp; Bases de données</li><li>Git &amp; GitHub</li><li>Visualisation de données</li>
+      </ul>
+    </article>
+    <article class="box">
+      <h3>Digital Marketing &amp; E-Business</h3>
+      <ul class="chips">
+        <li>Stratégie digitale</li><li>SEO / SEA &amp; Référencement</li><li>Social Media Marketing</li><li>Analyse des KPI &amp; Google Analytics</li><li>Gestion E-Commerce</li><li>Gestion de stock</li><li>Suivi des commandes en ligne</li><li>ERP / Odoo</li>
+      </ul>
+    </article>
+    <article class="box">
+      <h3>Personnelles</h3>
+      <ul class="chips">
+        <li>Communication</li><li>Travail en équipe</li><li>Organisation</li><li>Adaptabilité</li><li>Rigueur</li><li>Esprit d'analyse</li><li>Créativité</li><li>Sens des responsabilités</li>
+      </ul>
+    </article>
+    <article class="box">
+      <h3>Langues</h3>
+      <ul class="lang">
+        <li><span>Arabe</span><b>Langue maternelle</b></li>
+        <li><span>Anglais</span><b>Bon niveau</b></li>
+        <li><span>Français</span><b>Intermédiaire</b></li>
+        <li><span>Italien</span><b>Notions</b></li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<!-- ============ 4. CV ============ -->
+<section class="sec alt" id="cv">
+  <h2>Mon CV</h2>
+  <p class="intro">Consultez mon CV ci-dessous ou téléchargez-le au format PDF.</p>
+  <div class="actions">
+    <a class="btn" href="assets/cv.pdf" download>Télécharger le PDF</a>
+    <a class="btn ghost" href="assets/cv.pdf" target="_blank" rel="noopener">Ouvrir dans un nouvel onglet</a>
+  </div>
+  <iframe class="pdf" src="assets/cv.pdf" title="Aperçu de mon CV"></iframe>
+</section>
+
+<!-- ============ 5. LETTRE DE MOTIVATION ============ -->
+<section class="sec" id="lettre">
+  <h2>Lettre de motivation</h2>
+  <article class="letter">
+    <p>Madame, Monsieur,</p>
+    <p>Actuellement étudiante en 2ᵉ année de Licence en E-Business à l'École Supérieure des Sciences Économiques et Commerciales de Tunis (ESSECT) et titulaire d'un baccalauréat en informatique, je souhaite mettre mes compétences et mon enthousiasme au service de votre équipe dans le cadre d'un stage en Digital Marketing.</p>
+    <p>Ma double formation alliant commerce digital et technologies du web me permet d'aborder le marketing numérique avec une vision à la fois stratégique et technique. Grâce à mes études et à mes projets académiques et personnels — tels que la conception de <em>KidSafe Ads</em> (analyse de conformité publicitaire par IA) et le développement d'un chatbot interactif — j'ai développé des compétences solides en analyse de données, compréhension du comportement des utilisateurs en ligne, bases de données et développement web (Python, PHP, CSS). Mon expérience en tant qu'assistante responsable de stock m'a également familiarisée avec le suivi des commandes e-commerce et la gestion des flux produits.</p>
+    <p>Sérieuse, organisée et dotée d'un bon esprit d'analyse, je suis motivée à l'idée de contribuer activement à vos campagnes digitales, à l'optimisation de votre présence en ligne et au suivi de vos performances. Ce stage représente pour moi une opportunité concrète d'apprendre aux côtés de professionnels tout en apportant ma rigueur et ma polyvalence technique à vos projets.</p>
+    <p>Dans l'attente de votre retour, je vous prie d'agréer, Madame, Monsieur, l'expression de mes salutations distinguées.</p>
+    <p class="sign">Taysir Bsissa</p>
+  </article>
+  <div class="actions"><a class="btn ghost" href="assets/lettre-motivation.pdf" download>Télécharger la lettre (PDF)</a></div>
+</section>
+
+<!-- ============ 6. PROJETS ============ -->
+<section class="sec alt" id="projets">
+  <h2>Mes projets</h2>
+  <p class="intro">Projets universitaires et personnels. Cliquez sur un projet pour consulter ses détails complets.</p>
+  <div class="cards">
+
+    <article class="card">
+      <div class="thumb"><img src="assets/img/projet1.jpg" alt="Aperçu du projet KidSafe Ads" onerror="this.remove()"></div>
+      <div class="body">
+        <span class="tag">Projet universitaire · Marketing digital</span>
+        <h3>KidSafe Ads</h3>
+        <p>Idée d'application intelligente (agent IA + RAG) pour vérifier la conformité des publicités destinées aux jeunes. Travail réalisé dans le cadre du cours de Marketing Digital.</p>
+        <ul class="facts">
+          <li><b>Contexte :</b> les enfants et ados passent beaucoup de temps sur TikTok, YouTube et les jeux.</li>
+          <li><b>Problème :</b> les marques ne savent pas toujours ce qui est permis ou interdit dans la publicité qui touche les mineurs.</li>
+          <li><b>Solution :</b> l'IA analyse la publicité (texte, ciblage, ton) à partir des règles (RAG) et signale les messages interdits.</li>
+          <li><b>Éthique :</b> validation humaine obligatoire pour protéger les mineurs.</li>
+        </ul>
+        <button type="button" class="more btn-project-detail" data-project="kidsafe">Voir le projet</button>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="thumb"><img src="assets/img/projet2.jpg" alt="Aperçu du site de gestion des articles et commandes" onerror="this.remove()"></div>
+      <div class="body">
+        <span class="tag">Projet personnel · Développement Web</span>
+        <h3>Site web de gestion des articles et commandes</h3>
+        <p>Conception et développement complet d'une application web permettant de gérer un catalogue produits, le suivi des stocks et le traitement des commandes clients en ligne.</p>
+        <ul class="facts">
+          <li><b>Rôle :</b> conception de la base de données, développement back-end et création de l'interface utilisateur.</li>
+          <li><b>Outils :</b> HTML5, CSS3, PHP et base de données relationnelle (SQL).</li>
+          <li><b>Résultat :</b> automatisation du suivi des articles disponibles et gestion fluide des paniers et commandes.</li>
+        </ul>
+        <button type="button" class="more btn-project-detail" data-project="ecommerce-web">Voir le projet</button>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="thumb"><img src="assets/img/projet3.jpg" alt="Aperçu du projet Chatbot" onerror="this.remove()"></div>
+      <div class="body">
+        <span class="tag">Projet universitaire · IA &amp; Web</span>
+        <h3>Chatbot Assistant Interactif</h3>
+        <p>Conception d'un assistant conversationnel intelligent capable de répondre aux questions fréquentes et d'orienter les utilisateurs en temps réel.</p>
+        <ul class="facts">
+          <li><b>Objectif :</b> automatiser l'accueil et l'assistance client grâce à des réponses instantanées.</li>
+          <li><b>Fonctionnalités :</b> interface de discussion fluide, historique des échanges et détection d'intentions.</li>
+          <li><b>Technologies :</b> HTML5, CSS3, JavaScript et logique conversationnelle.</li>
+        </ul>
+        <div class="card-actions">
+          <button type="button" class="more btn-project-detail" data-project="chatbot">Voir le projet</button>
+          <button type="button" class="more btn-chat-demo" id="open-chatbot-demo">Tester la démo</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="thumb"><img src="assets/img/projet4.jpg" alt="Aperçu du tableau de bord E-Commerce" onerror="this.remove()"></div>
+      <div class="body">
+        <span class="tag">Projet académique · E-Business &amp; Data</span>
+        <h3>Tableau de bord E-Commerce &amp; Analyse KPI</h3>
+        <p>Conception d'un outil d'aide à la décision permettant de suivre les ventes en ligne, le taux de conversion et la rotation des stocks d'une boutique digitale.</p>
+        <ul class="facts">
+          <li><b>Objectif :</b> centraliser les indicateurs clés de performance (KPI) pour orienter les campagnes marketing.</li>
+          <li><b>Analyses :</b> suivi du panier moyen, produits les plus performants et alertes de rupture de stock.</li>
+          <li><b>Outils :</b> Python, SQL / Bases de données et visualisation de données.</li>
+        </ul>
+        <button type="button" class="more btn-project-detail" data-project="kpi-dashboard">Voir le projet</button>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="thumb"><img src="assets/img/projet5.jpg" alt="Aperçu du projet Stratégie SEO & Social Media" onerror="this.remove()"></div>
+      <div class="body">
+        <span class="tag">Projet académique · Digital Marketing</span>
+        <h3>Audit SEO &amp; Stratégie Social Media</h3>
+        <p>Élaboration d'un plan d'acquisition digitale complet pour accroître la visibilité en ligne et l'engagement client d'une marque de prêt-à-porter.</p>
+        <ul class="facts">
+          <li><b>Diagnostic :</b> audit sémantique, analyse de la concurrence et optimisation des mots-clés.</li>
+          <li><b>Contenu :</b> création d'un calendrier éditorial Instagram/TikTok et tunnel de conversion.</li>
+          <li><b>Outils :</b> Google Analytics, Canva, étude de personas et suivi des taux d'engagement.</li>
+        </ul>
+        <button type="button" class="more btn-project-detail" data-project="seo-social">Voir le projet</button>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="thumb"><img src="assets/img/projet6.jpg" alt="Aperçu du projet ERP Odoo & Business Intelligence" onerror="this.remove()"></div>
+      <div class="body">
+        <span class="tag">Projet universitaire · E-Business &amp; BI</span>
+        <h3>Gestion commerciale &amp; Entrepôt de données (Odoo)</h3>
+        <p>Paramétrage d'un environnement ERP pour centraliser les ventes, les achats et les stocks, couplé à une analyse décisionnelle des performances.</p>
+        <ul class="facts">
+          <li><b>Objectif :</b> fluidifier la gestion opérationnelle et fiabiliser le reporting commercial.</li>
+          <li><b>Réalisation :</b> modélisation des flux, suivi des commandes et création de rapports analytiques.</li>
+          <li><b>Outils :</b> Odoo ERP, bases de données relationnelles et Business Intelligence.</li>
+        </ul>
+        <button type="button" class="more btn-project-detail" data-project="odoo-bi">Voir le projet</button>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ 8. CONTACT ============ -->
+<section class="sec dark" id="contact">
+  <h2>Contact</h2>
+  <div class="two">
+    <div>
+      <p class="intro">Une opportunité, une question, un projet ? Écrivez-moi.</p>
+      <p><a class="mail" href="mailto:taysirbsissa1@gmail.com">taysirbsissa1@gmail.com</a></p>
+      <ul class="social">
+        <li><a href="https://www.linkedin.com/in/taysir-bsissa-42001b369" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/taysir-bsissa" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.instagram.com/taysir_bsissa/" target="_blank" rel="noopener">Instagram</a></li>
+      </ul>
+    </div>
+    <form id="form" action="https://formspree.io/f/VOTRE_ID" method="POST">
+      <label>Nom<input name="name" required autocomplete="name"></label>
+      <label>E-mail<input type="email" name="email" required autocomplete="email"></label>
+      <label>Message<textarea name="message" rows="5" required></textarea></label>
+      <button class="btn" type="submit">Envoyer le message</button>
+      <p class="status" id="status" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- ============ MODAL DÉTAIL PROJET ============ -->
+<div class="proj-modal" id="proj-modal" aria-hidden="true">
+  <div class="proj-box" role="dialog" aria-labelledby="proj-modal-title">
+    <div class="proj-head">
+      <div>
+        <span class="proj-modal-tag" id="proj-modal-tag"></span>
+        <h3 id="proj-modal-title"></h3>
+      </div>
+      <button type="button" class="proj-close" id="close-proj-modal" aria-label="Fermer">&times;</button>
+    </div>
+    <div class="proj-body" id="proj-modal-body"></div>
+    <div class="proj-foot">
+      <a class="btn" href="#contact" id="proj-contact-btn">Discuter de ce projet</a>
+      <button type="button" class="btn ghost" id="close-proj-btn">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MODAL DÉMO CHATBOT ============ -->
+<div class="chat-modal" id="chat-modal" aria-hidden="true">
+  <div class="chat-box" role="dialog" aria-labelledby="chat-title">
+    <div class="chat-head">
+      <strong id="chat-title">Assistant Chatbot — Démo</strong>
+      <button type="button" class="chat-close" id="close-chatbot-demo" aria-label="Fermer">&times;</button>
+    </div>
+    <div class="chat-msgs" id="chat-msgs">
+      <div class="chat-msg bot">Bonjour ! Je suis l'assistant virtuel de Taysir. Posez-moi une question sur son parcours, ses compétences ou ce projet.</div>
+    </div>
+    <form class="chat-form" id="chat-form">
+      <input type="text" id="chat-input" placeholder="Écrivez votre message..." required>
+      <button type="submit">Envoyer</button>
+    </form>
+  </div>
+</div>
+
+<footer class="foot">© <span id="year"></span> Taysir Bsissa — Portfolio étudiant</footer>
+<script>
+/* ===== Menu mobile ===== */
+const burger = document.getElementById('burger');
+const menu = document.getElementById('menu');
+burger.addEventListener('click', () => {
+  const open = menu.classList.toggle('open');
+  burger.setAttribute('aria-expanded', open);
+});
+menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  menu.classList.remove('open'); burger.setAttribute('aria-expanded', false);
+}));
+
+/* ===== Lien actif du menu selon la section visible ===== */
+const links = [...menu.querySelectorAll('a')];
+const spy = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) links.forEach(l => l.classList.toggle('on', l.getAttribute('href') === '#' + e.target.id));
+  });
+}, { rootMargin: '-45% 0px -50% 0px' });
+document.querySelectorAll('main section[id]').forEach(s => spy.observe(s));
+
+/* ===== Année du pied de page ===== */
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* ===== Formulaire de contact =====
+   - Si Formspree est configuré (VOTRE_ID remplacé) : envoi direct.
+   - Sinon : ouvre votre messagerie avec le message pré-rempli. */
+const form = document.getElementById('form');
+const status = document.getElementById('status');
+const MY_EMAIL = 'taysirbsissa1@gmail.com';
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const d = new FormData(form);
+  if (form.action.includes('VOTRE_ID')) {
+    const body = `${d.get('message')}\n\n${d.get('name')} (${d.get('email')})`;
+    location.href = `mailto:${MY_EMAIL}?subject=${encodeURIComponent('Message depuis le portfolio')}&body=${encodeURIComponent(body)}`;
+    status.textContent = 'Votre messagerie s’ouvre pour envoyer le message.';
+    return;
+  }
+  try {
+    const r = await fetch(form.action, { method: 'POST', body: d, headers: { Accept: 'application/json' } });
+    if (!r.ok) throw 0;
+    form.reset(); status.textContent = 'Merci, votre message a bien été envoyé.';
+  } catch {
+    status.textContent = 'L’envoi a échoué. Écrivez-moi directement par e-mail.';
+  }
+});
+
+
+/* ===== Démo interactive du Chatbot ===== */
+const openChatBtn = document.getElementById('open-chatbot-demo');
+const closeChatBtn = document.getElementById('close-chatbot-demo');
+const chatModal = document.getElementById('chat-modal');
+const chatForm = document.getElementById('chat-form');
+const chatInput = document.getElementById('chat-input');
+const chatMsgs = document.getElementById('chat-msgs');
+
+function addChatMsg(text, sender) {
+  const div = document.createElement('div');
+  div.className = `chat-msg ${sender}`;
+  div.textContent = text;
+  chatMsgs.appendChild(div);
+  chatMsgs.scrollTop = chatMsgs.scrollHeight;
+}
+
+function getBotResponse(q) {
+  const text = q.toLowerCase();
+  if (text.includes('bonjour') || text.includes('salut') || text.includes('salam')) {
+    return 'Bonjour ! Comment puis-je vous aider à découvrir le portfolio de Taysir ?';
+  }
+  if (text.includes('parcours') || text.includes('etude') || text.includes('étude') || text.includes('essect')) {
+    return 'Taysir est étudiante en 2ᵉ année de Licence E-Business à l’ESSECT, après un baccalauréat en informatique.';
+  }
+  if (text.includes('competence') || text.includes('compétence') || text.includes('python') || text.includes('marketing')) {
+    return 'Elle maîtrise le Digital Marketing, la gestion E-Business ainsi que Python, C/C++, CSS, PHP et les bases de données.';
+  }
+  if (text.includes('projet') || text.includes('chatbot') || text.includes('kidsafe')) {
+    return 'Ce chatbot illustre l’intégration d’un assistant conversationnel dans une interface web moderne, aux côtés de KidSafe Ads.';
+  }
+  if (text.includes('contact') || text.includes('email') || text.includes('cv')) {
+    return 'Vous pouvez télécharger son CV directement sur la page ou lui écrire à taysirbsissa1@gmail.com.';
+  }
+  return 'Merci pour votre question ! Vous pouvez me demander des infos sur sa formation, ses compétences, ses projets ou son contact.';
+}
+
+if (openChatBtn && closeChatBtn && chatModal) {
+  openChatBtn.addEventListener('click', () => {
+    chatModal.classList.add('open');
+    chatModal.setAttribute('aria-hidden', 'false');
+    chatInput?.focus();
+  });
+  closeChatBtn.addEventListener('click', () => {
+    chatModal.classList.remove('open');
+    chatModal.setAttribute('aria-hidden', 'true');
+  });
+  chatModal.addEventListener('click', e => {
+    if (e.target === chatModal) {
+      chatModal.classList.remove('open');
+      chatModal.setAttribute('aria-hidden', 'true');
+    }
+  });
+}
+
+if (chatForm && chatInput) {
+  chatForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const val = chatInput.value.trim();
+    if (!val) return;
+    addChatMsg(val, 'user');
+    chatInput.value = '';
+    setTimeout(() => addChatMsg(getBotResponse(val), 'bot'), 250);
+  });
+}
+
+/* ===== Détails complets de chaque projet (Modal) ===== */
+const PROJECT_DETAILS = {
+  kidsafe: {
+    tag: 'Projet universitaire · Marketing digital',
+    title: 'KidSafe Ads — Conformité publicitaire par IA',
+    html: `
+      <div>
+        <h4>Contexte &amp; Problématique</h4>
+        <p>Les enfants et les adolescents sont quotidiennement exposés aux contenus sponsorisés sur TikTok, YouTube et les plateformes de jeux. Les annonceurs rencontrent souvent des difficultés à appliquer strictement les réglementations encadrant la publicité destinée aux mineurs.</p>
+      </div>
+      <div>
+        <h4>Architecture &amp; Fonctionnement</h4>
+        <ul>
+          <li><b>Base réglementaire (RAG) :</b> indexation des lois et chartes éthiques relatives à la protection des mineurs dans le marketing digital.</li>
+          <li><b>Analyse automatisée :</b> l'agent IA évalue le texte publicitaire, le ton employé, les visuels et les paramètres de ciblage.</li>
+          <li><b>Détection des risques :</b> repérage des incitations directes à l'achat, fausses promesses ou placements de produits non signalés.</li>
+          <li><b>Validation humaine :</b> un rapport détaillé est généré pour le responsable marketing afin d'assurer un contrôle éthique final.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Compétences mobilisées</h4>
+        <ul class="proj-chips">
+          <li>Marketing Digital</li><li>Éthique &amp; Réglementation</li><li>Intelligence Artificielle (RAG)</li><li>Analyse de contenu</li>
+        </ul>
+      </div>
+    `
+  },
+  'ecommerce-web': {
+    tag: 'Projet personnel · Développement Web',
+    title: 'Site web de gestion des articles et commandes',
+    html: `
+      <div>
+        <h4>Présentation du projet</h4>
+        <p>Développement d'une application web complète dédiée à la gestion d'une boutique en ligne, inspirée de mon expérience terrain en suivi de stock et préparation de commandes.</p>
+      </div>
+      <div>
+        <h4>Fonctionnalités principales</h4>
+        <ul>
+          <li><b>Catalogue &amp; Stock :</b> ajout, modification et suppression d'articles avec mise à jour automatique des quantités disponibles.</li>
+          <li><b>Parcours client :</b> navigation par catégories, recherche de produits, gestion du panier et validation de commande.</li>
+          <li><b>Espace administration :</b> suivi en temps réel des commandes reçues, statuts de livraison et alertes de seuil critique.</li>
+          <li><b>Base de données :</b> modélisation relationnelle (tables produits, clients, commandes, lignes de commande) avec intégrité des données.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Technologies utilisées</h4>
+        <ul class="proj-chips">
+          <li>HTML5</li><li>CSS3</li><li>PHP</li><li>SQL / Bases de données</li><li>Gestion de stock</li>
+        </ul>
+      </div>
+    `
+  },
+  chatbot: {
+    tag: 'Projet universitaire · IA & Web',
+    title: 'Chatbot Assistant Interactif',
+    html: `
+      <div>
+        <h4>Présentation &amp; Objectif</h4>
+        <p>Création d'un assistant conversationnel intégré à une interface web moderne pour répondre instantanément aux questions des visiteurs et améliorer l'expérience utilisateur (UX).</p>
+      </div>
+      <div>
+        <h4>Architecture technique</h4>
+        <ul>
+          <li><b>Interface conversationnelle :</b> fenêtre modale responsive, bulles de dialogue différenciées et défilement automatique de l'historique.</li>
+          <li><b>Moteur de réponses :</b> analyse des mots-clés et reconnaissance d'intentions pour orienter vers le parcours, les compétences ou le CV.</li>
+          <li><b>Intégration E-Business :</b> pensé pour automatiser le service client (FAQ, suivi de commande, prise de contact) 24h/24.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Technologies utilisées</h4>
+        <ul class="proj-chips">
+          <li>HTML5</li><li>CSS3</li><li>JavaScript (DOM)</li><li>UX Design</li><li>Logique conversationnelle</li>
+        </ul>
+      </div>
+    `
+  },
+  'kpi-dashboard': {
+    tag: 'Projet académique · E-Business & Data',
+    title: 'Tableau de bord E-Commerce & Analyse KPI',
+    html: `
+      <div>
+        <h4>Contexte &amp; Enjeux</h4>
+        <p>Dans un environnement e-commerce, la prise de décision repose sur le suivi précis des ventes et du comportement d'achat. Ce projet centralise les données commerciales dans un tableau de bord clair.</p>
+      </div>
+      <div>
+        <h4>Indicateurs &amp; Analyses</h4>
+        <ul>
+          <li><b>Performance commerciale :</b> évolution du chiffre d'affaires, panier moyen et taux de conversion par canal d'acquisition.</li>
+          <li><b>Analyse produits :</b> classement des meilleures ventes, marges et taux de rotation des stocks.</li>
+          <li><b>Prévention des ruptures :</b> identification des références à réapprovisionner en priorité selon la demande.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Outils &amp; Compétences</h4>
+        <ul class="proj-chips">
+          <li>Python</li><li>SQL</li><li>Analyse de KPI</li><li>Visualisation de données</li><li>E-Commerce</li>
+        </ul>
+      </div>
+    `
+  },
+  'seo-social': {
+    tag: 'Projet académique · Digital Marketing',
+    title: 'Audit SEO & Stratégie Social Media',
+    html: `
+      <div>
+        <h4>Objectif de la mission</h4>
+        <p>Concevoir une stratégie digitale complète pour développer la notoriété en ligne, le trafic organique et le taux de conversion d'une enseigne de prêt-à-porter.</p>
+      </div>
+      <div>
+        <h4>Livrables réalisés</h4>
+        <ul>
+          <li><b>Audit SEO :</b> recherche de mots-clés stratégiques, optimisation des balises et recommandations sur l'arborescence du site.</li>
+          <li><b>Stratégie Social Media :</b> définition des personas, ligne éditoriale et calendrier de publication sur Instagram et TikTok.</li>
+          <li><b>Suivi de performance :</b> mise en place d'indicateurs de mesure (portée, taux d'engagement, clics vers la boutique).</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Outils &amp; Méthodes</h4>
+        <ul class="proj-chips">
+          <li>SEO / SEA</li><li>Social Media Marketing</li><li>Google Analytics</li><li>Canva</li><li>Content Strategy</li>
+        </ul>
+      </div>
+    `
+  },
+  'odoo-bi': {
+    tag: 'Projet universitaire · E-Business & BI',
+    title: 'Gestion commerciale & Entrepôt de données (Odoo)',
+    html: `
+      <div>
+        <h4>Contexte du projet</h4>
+        <p>Mise en place d'une solution de gestion intégrée (ERP) pour connecter les opérations commerciales, la gestion des stocks et l'analyse décisionnelle (Business Intelligence).</p>
+      </div>
+      <div>
+        <h4>Étapes clés</h4>
+        <ul>
+          <li><b>Configuration ERP :</b> paramétrage des modules Ventes, Achats, Inventaire et Facturation sous Odoo.</li>
+          <li><b>Structuration des données :</b> extraction et nettoyage des données transactionnelles pour alimenter un modèle décisionnel.</li>
+          <li><b>Reporting :</b> création de vues analytiques permettant de comparer les performances par période et catégorie de produits.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Environnement technique</h4>
+        <ul class="proj-chips">
+          <li>Odoo ERP</li><li>Data Warehousing</li><li>Business Intelligence</li><li>Bases de données</li>
+        </ul>
+      </div>
+    `
+  }
+};
+
+const projModal = document.getElementById('proj-modal');
+const projModalTag = document.getElementById('proj-modal-tag');
+const projModalTitle = document.getElementById('proj-modal-title');
+const projModalBody = document.getElementById('proj-modal-body');
+const closeProjModal = document.getElementById('close-proj-modal');
+const closeProjBtn = document.getElementById('close-proj-btn');
+const projContactBtn = document.getElementById('proj-contact-btn');
+
+function hideProjModal() {
+  projModal.classList.remove('open');
+  projModal.setAttribute('aria-hidden', 'true');
+}
+
+document.querySelectorAll('.btn-project-detail').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const key = btn.getAttribute('data-project');
+    const data = PROJECT_DETAILS[key];
+    if (!data) return;
+    projModalTag.textContent = data.tag;
+    projModalTitle.textContent = data.title;
+    projModalBody.innerHTML = data.html;
+    projModal.classList.add('open');
+    projModal.setAttribute('aria-hidden', 'false');
+  });
+});
+
+if (projModal) {
+  closeProjModal?.addEventListener('click', hideProjModal);
+  closeProjBtn?.addEventListener('click', hideProjModal);
+  projContactBtn?.addEventListener('click', hideProjModal);
+  projModal.addEventListener('click', e => {
+    if (e.target === projModal) hideProjModal();
+  });
+}
+
+</script>
+</body>
+</html>
